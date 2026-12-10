@@ -25,6 +25,8 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Do only one task at a time. Then stop and tell me how to check it.
+- If something is unclear or missing in spec.md, ask me. Do not guess.
+- Never change tests to make them pass. Fix the code, or tell me if the spec is wrong.
+- Do not add libraries, frameworks or features that are not in the spec.
+- Before editing, tell me which files you will change and why, in 2 or 3 lines.
