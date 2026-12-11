@@ -11,12 +11,13 @@
 - localStorage key: `clinic-tokens`
 - Value: a JSON list like `[{ token: 1, name: "Ali", phone: "0300-1", status: "waiting" }]`
 - Status is "waiting", "called" or "cancelled". A cancelled token stays in the list.
+- Only trimmed, format-valid values are saved (R1): name starts with a letters-only word and each later word is all letters or all numbers; phone digits/dashes only with at least one digit.
 - Next token number = highest token in the list + 1, so a cancelled number is never used again.
 - `createClinic({ limit, tokens })` gets the limit (20 from ui.js) and the saved list. `getTokens()` returns a copy that the page draws and saves.
 
 ## Functions
 - `createClinic({ limit = 20, tokens = [] })`: keeps the token list inside itself and returns the functions below.
-- `book({ name, phone })`: trims name and phone; refuses if empty (R1), if that phone has a waiting token (R2), or if waiting + called = limit (R3). Otherwise saves the trimmed values with status "waiting" and token = highest + 1.
+- `book({ name, phone })`: trims name and phone; refuses if empty (R1), if the name breaks the word rule — first word letters only, each later word all letters or all numbers (R1), if the phone has anything other than digits and dashes or has no digit at all (R1), if that phone has a waiting token (R2), or if waiting + called = limit (R3). Otherwise saves the trimmed values with status "waiting" and token = highest + 1.
 - `cancel(token)`: refuses if the token is missing or not waiting (R4). Otherwise sets its status to "cancelled" and keeps the row.
 - `callNext()`: refuses when nothing is waiting (R5, R6). Otherwise sets the lowest waiting token to "called".
 - `getTokens()`: returns the list with token, name, phone and status (R7 and the page).
@@ -28,3 +29,5 @@
 - Manual check: cancel a waiting row — it stays in the list as "cancelled" and its Cancel button is gone.
 - Manual check: "Call next" marks the lowest waiting token and shows "Now calling token N."
 - Manual check: blank name, blank phone, same phone twice, cancel a called token, cancel a missing token — each shows its exact message and nothing changes.
+- Manual check: name "12345" or "Ali123" → "Enter a valid name."; name "Patient 1" is accepted; phone "03ab-123" or "---" → "Phone number can only contain digits and dashes."; the list does not change on a refusal.
+- The given tests use names like "Patient 1" and phones like "0300-1", which pass the new format rules, so T1 to T8 stay green.
