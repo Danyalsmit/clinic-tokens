@@ -9,13 +9,31 @@ function createClinic({ limit = 20, tokens = [] } = {}) {
     return list.reduce((max, t) => Math.max(max, Number(t.token) || 0), 0);
   }
 
-  // R1, R2, R6: trim name and phone, refuse empty ones or a phone that is
-  // already waiting, then token = highest + 1.
+  // R1: first word letters only; each later word all letters or all numbers.
+  // Extra spaces between words are allowed.
+  function isValidName(name) {
+    const words = name.split(/\s+/).filter(Boolean);
+    if (words.length === 0) return false;
+    if (!/^[A-Za-z]+$/.test(words[0])) return false;
+    return words.slice(1).every(w => /^[A-Za-z]+$/.test(w) || /^[0-9]+$/.test(w));
+  }
+
+  // R1: digits and dashes only, and at least one digit.
+  function isValidPhone(phone) {
+    return /^[0-9-]+$/.test(phone) && /[0-9]/.test(phone);
+  }
+
+  // R1, R2, R6: trim name and phone, refuse empty or badly formed ones or a
+  // phone that is already waiting, then token = highest + 1.
   function book({ name, phone } = {}) {
     const cleanName = String(name ?? "").trim();
     const cleanPhone = String(phone ?? "").trim();
     if (!cleanName) return { ok: false, error: "Name is required." };
     if (!cleanPhone) return { ok: false, error: "Phone number is required." };
+    if (!isValidName(cleanName)) return { ok: false, error: "Enter a valid name." };
+    if (!isValidPhone(cleanPhone)) {
+      return { ok: false, error: "Phone number can only contain digits and dashes." };
+    }
     if (list.some(t => t.status === "waiting" && t.phone === cleanPhone)) {
       return { ok: false, error: "This phone already has a waiting token." };
     }

@@ -12,14 +12,13 @@ Patients at a small clinic crowd the desk and argue about their turn. We will bu
 ## Rules
 
 - R1: A booking needs a name and a phone. Both are trimmed; if either is empty after trimming, the booking is refused. Tokens start at 1, and each new token is the highest token ever issued + 1.
-  - Name must start with a word made of letters; each later word must be either all letters or all numbers. Otherwise the booking is refused: "Enter a valid name."
-  - Phone can contain only digits and dashes, with at least one digit.
 - R2: One phone number can have only one waiting token. The phone is compared as exact text after trimming (no other normalization). After a token is called or cancelled, that phone can book again.
 - R3: The daily limit is 20 patients. A booking is refused when the number of waiting + called tokens already equals the limit. Cancelled tokens do not count; called ones do.
 - R4: Only a waiting token can be cancelled. A cancelled token stays in the list with status "cancelled", and its number is never used again.
 - R5: "Call next" picks the lowest waiting token and marks it "called". It does not have to be the next number in sequence.
 - R6: Every refusal changes nothing and shows one exact message from the Messages list. Nobody waiting is also a refusal.
 - R7: The data is still there after refreshing the page (saved in the browser).
+- R8: Name and phone validation. The name must start with a word made of letters; each later word must be either all letters or all numbers, otherwise the booking is refused with "Enter a valid name." The phone can contain only digits and dashes, with at least one digit, otherwise the booking is refused with "Phone number can only contain digits and dashes."
 
 ## Messages
 Refusals from logic.js, returned as `{ ok: false, error: "..." }`:
@@ -63,3 +62,4 @@ Success text shown by ui.js:
 
 ## Change log
 - Version 1: first version
+- Version 2: added R8, name and phone validation
