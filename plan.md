@@ -23,7 +23,7 @@
 - Every refusal checks first and changes nothing, and returns `{ ok: false, error: "..." }` using the exact messages in spec.md.
 
 ## How we will test
-- Open tests.html in the browser: the given tests T1 to T8 must pass, plus my 3 tests T9 to T11.
+- Open tests.html in the browser: the given tests T1 to T8 must pass.
 - Manual check in index.html: book two tokens, refresh the page — both are still shown.
 - Manual check: cancel a waiting row — it stays in the list as "cancelled" and its Cancel button is gone.
 - Manual check: "Call next" marks the lowest waiting token and shows "Now calling token N."

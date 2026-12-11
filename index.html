@@ -1,8 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1f2430; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 12px; font-size: 1.6rem; }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    section { background: #fff; border: 1px solid #dfe3ea; border-radius: 8px; padding: 16px; margin-top: 16px; }
+    form { display: grid; gap: 8px; }
+    label { font-size: .9rem; font-weight: 600; }
+    input { padding: 10px; font: inherit; border: 1px solid #c9cfda; border-radius: 6px; }
+    button { padding: 10px 16px; font: inherit; font-weight: 600; border: 1px solid #2f6fed; border-radius: 6px; background: #2f6fed; color: #fff; cursor: pointer; }
+    button:hover { background: #285ecb; }
+    button:disabled { opacity: .6; cursor: default; }
+    button.cancel { padding: 4px 10px; font-size: .85rem; background: #fff; color: #9b1c1c; border-color: #e3b5b5; }
+    button.cancel:hover { background: #fdecec; }
+    .message { min-height: 1.4em; margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: #eef3ff; }
+    .message.error { background: #fdecec; color: #9b1c1c; }
+    .message:empty { display: none; }
+    .list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .list-head h2 { margin: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid #e8ebf1; font-size: .95rem; }
+    th { color: #5b6472; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    .status-called { background: #eaf7ee; }
+    .status-cancelled { color: #8a919e; }
+    .status-cancelled td:not(:first-child) { text-decoration: line-through; }
+    .empty { color: #5b6472; margin: 12px 0 0; }
+  </style>
+</head>
 <body>
-  <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <main>
+    <h1>Clinic Tokens</h1>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section>
+      <h2>Book a token</h2>
+      <form id="book-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="off">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="text" autocomplete="off">
+        <button type="submit">Book</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <h2>Tokens</h2>
+        <button id="call-next" type="button">Call next</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="token-list"></tbody>
+      </table>
+      <p id="empty" class="empty">No tokens yet.</p>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
