@@ -30,3 +30,15 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 
 // MY TESTS (write these after the client change)
 // test("T9 (R8) ...", () => { ... });
+test("T9 (R8) A bad name or a bad phone is refused and adds no token", () => {
+  const c = createClinic({ limit: 3 });
+  refused(c.book({ name: "Ali123", phone: "0300-1" }));
+  refused(c.book({ name: "Ali", phone: "03ab-123" }));
+  equal(c.getTokens().length, 0, "Number of tokens");
+});
+test("T10 (R8) A name with a number word is accepted", () => {
+  const c = createClinic({ limit: 3 });
+  const r = c.book({ name: "Ali 2 Khan", phone: "0300-1" });
+  accepted(r);
+  equal(r.token, 1, "Token");
+});

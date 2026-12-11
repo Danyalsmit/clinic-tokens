@@ -9,7 +9,7 @@ function createClinic({ limit = 20, tokens = [] } = {}) {
     return list.reduce((max, t) => Math.max(max, Number(t.token) || 0), 0);
   }
 
-  // R1: first word letters only; each later word all letters or all numbers.
+  // R8: first word letters only; each later word all letters or all numbers.
   // Extra spaces between words are allowed.
   function isValidName(name) {
     const words = name.split(/\s+/).filter(Boolean);
@@ -18,12 +18,12 @@ function createClinic({ limit = 20, tokens = [] } = {}) {
     return words.slice(1).every(w => /^[A-Za-z]+$/.test(w) || /^[0-9]+$/.test(w));
   }
 
-  // R1: digits and dashes only, and at least one digit.
+  // R8: digits and dashes only, and at least one digit.
   function isValidPhone(phone) {
     return /^[0-9-]+$/.test(phone) && /[0-9]/.test(phone);
   }
 
-  // R1, R2, R6: trim name and phone, refuse empty or badly formed ones or a
+  // R1, R2, R6, R8: trim name and phone, refuse empty or badly formed ones or a
   // phone that is already waiting, then token = highest + 1.
   function book({ name, phone } = {}) {
     const cleanName = String(name ?? "").trim();
